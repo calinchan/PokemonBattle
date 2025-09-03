@@ -1,0 +1,1381 @@
+#Chloe Linchangco, Section 4
+
+.intel_syntax noprefix
+.data
+
+#title screen
+PokemonTitle:
+    .ascii "        _.----.        ____         , _\\    ___  ____   _____    \n"
+    .ascii "_,-'                  |   /     \\,-'   |   \\  /  |   |   \\   |'.\n"
+    .ascii "\\       __     \\    |  | /'.           |   \\/    |   '-.  \\   |   |\n"
+    .ascii " \\.    \\ \\     |   |  |/    '.____     |         | __  |   \\ |    |\n"
+    .ascii "   \\    \\/     /----|       ,','_    '.|          ,' '.|     |    |\n"
+    .ascii "    \\          /      \\   ,'/ / / /   | |         /  --     |       |\n"
+    .ascii "     \\     ,-'/   --   | ,'  | \\/ / ,'.| |  |    | |/  \\  |       |\n"
+    .ascii "      \\    \\ |  \ _ / /   '-.\\    ',  /|  |\\  /|  \\_/   /     |\n"
+    .ascii "       \\    \\ \\            '-.'.___,-'|__| \\/  |  '.___,'|  | |\n"    
+    .ascii "        \\_.-'   '._,'| |'-._    '|                        '-,| | |\n"
+    .ascii "                     |__|   '-._ |                             '-._|\n\0" 
+
+
+
+Title:
+    .ascii "=========================\n\0"
+Title2:
+    .ascii "POKEMON BATTLE FOR GRADES\n\0"
+
+Title3:
+    .ascii "=========================\n\0"
+
+#the rules
+TotalRules:
+    .ascii "Rules:\n\0"
+
+Rule1:
+    .ascii "1. You have 120 days, or 1 semester\n\0"
+
+Rule2:
+    .ascii "2. You have the following resources to manage:\n\0"
+
+#resources
+Endurance:
+    .ascii "    *Your endurance will drop 1-20% each week. If it reaches 0%, the game ends.\n\0"
+
+Knowledge:
+    .ascii "    *You will forget 1-5% of your knowledge each week.\n\0"
+
+Stress:
+    .ascii "    *Your stress will increase 1-30% each turn. If it reaches 100%, you cannot study.\n\0"
+
+Happiness:
+    .ascii "    *Your Pokemon's happiness will decrease 1-10% each week. If it reaches 0%, your Pokemon will be taken away and you will be kicked out of the school.\n\0"
+
+Hunger:
+    .ascii "    *Your hunger will decrease 1-30% each turn. If it reaches 0%, the game will end.\n\0"
+
+Rule3:
+    .ascii "3. You have the following choices:\n\0"
+
+#choices
+Rest:
+    .ascii "    *Resting increases endurance (1-60%) and Pokemon happiness (1-10%)\n\0"
+
+Study:
+    .ascii "    *Studying increases knowledge (1-30%) but decreases Pokemon happiness (1-10%)\n\0"
+
+Playing:
+    .ascii "    *Playing with your Pokemon decreases stress (1-40%) and increases Pokemon happiness (1-60%) but decreases endurance (1-10%) and increases hunger (1-10%)\n\0"
+
+Eat:
+    .ascii "    *Eating in the cafeteria fills your stomach (1-60%) and increases Pokemon happiness (1-20%)\n\0"
+
+Walk:
+    .ascii "    *Taking a walk increases Pokemon happiness (1-15%) and decreases stress (1-15%) but decreases endurance (1-10%) and increases hunger (1-10%)\n\0"
+
+Goal:
+    .ascii "The goal is to survive the semester with the most knowledge possible and to keep your Pokemon as happy as possible.\n\0"
+
+#days left
+Days:
+    .ascii " DAYS LEFT!\n\0"
+
+#Pokemon selection
+Selection:
+    .ascii "In order to enter the school, you must have at least one Pokemon.\n\0"
+
+Selection2:
+    .ascii "Please select from the following Pokemon:\n\0"
+
+Snivy:
+    .ascii "1. Snivy      Type: Grass\n\0"
+
+Fennekin:
+    .ascii "2. Fennekin   Type: Fire\n\0"
+
+Popplio:
+    .ascii "3. Popplio    Type: Water\n\0"
+
+Sprigatito:
+    .ascii "4. Sprigatito Type: Grass\n\0"
+
+Charmander:
+    .ascii "5. Charmander Type: Fire\n\0"
+
+Froakie:
+    .ascii "6. Froakie    Type: Water\n\0"
+
+Decline:
+    .ascii "7. Accept none of these Pokemon\n\0"
+
+#tracking resources
+TotalEndurance:
+    .ascii "\nYour endurance is at \0"
+
+TotalKnowledge:
+    .ascii "Your knowledge is at \0"
+
+TotalStress:
+    .ascii "Your stress is at \0"
+
+TotalHunger:
+    .ascii "Your stomach is at \0"
+
+TotalHappiness:
+    .ascii "Your Pokemon's happiness is at \0"
+
+EnduranceLoss:
+    .ascii "\nYou have lost \0"
+
+EnduranceLoss2:
+    .ascii "% endurance.\n\0"
+
+KnowledgeLoss:
+    .ascii "You forgot \0"
+
+KnowledgeLoss2:
+    .ascii "% of what you learned.\n\0"
+
+StressGain:
+    .ascii "You gained \0"
+
+StressGain2:
+    .ascii "% stress.\n\0"
+
+HungerGain:
+    .ascii "You became \0"
+
+HungerGain2:
+    .ascii "% hungrier.\n\0"
+
+HappinessLoss:
+    .ascii "You Pokemon became \0"
+
+HappinessLoss2:
+    .ascii "% unhappier.\n\0"
+
+EnduranceGain:
+    .ascii "\nYou gained \0"
+
+EnduranceGain2:
+    .ascii "% endurance from resting.\n\0"
+
+KnowledgeGain:
+    .ascii "You gained \0"
+
+KnowledgeGain2:
+    .ascii "% knowledge from studying.\n\0"
+
+StressLoss:
+    .ascii "You lost \0"
+
+StressLoss2:
+    .ascii "% stress from playing or walking with your Pokemon.\n\0"
+
+StressLoss3:
+    .ascii "% stress from battling.\n\0"
+
+HungerLoss:
+    .ascii "Your stomach became \0"
+
+HungerLoss2:
+    .ascii "% fuller.\n\0"
+
+HappinessGain:
+    .ascii "Your Pokemon became \0"
+
+HappinessGain2:
+    .ascii "% happier.\n\0"
+
+#end game if no Pokemon selected
+NoneSelected:
+    .ascii "Seeing as you have selected none of the Pokemon listed, you cannot be admitted into the school.\n\0"
+
+#restart the game
+Restart:
+    .ascii "Would you like to restart?\n\0"
+
+#Pokemon list
+Choose:
+    .ascii "Please pick one:\n\0"
+
+#Saturday activites
+ToDo:
+    .ascii "\nIt's Saturday! Do you want to:\n\0"
+
+Choice1:
+    .ascii "1. Rest\n\0"
+
+Choice2:
+    .ascii "2. Study\n\0"
+
+Choice3:
+    .ascii "3. Play with your Pokemon\n\0"
+
+Choice4:
+    .ascii "4. Eat in the cafeteria\n\0"
+
+Choice5:
+    .ascii "5. Take a walk\n\0"
+
+#confirming your decision
+Sure:
+    .ascii "Are you sure you want this Pokemon?(Input y or n)\n\0"
+
+VerySure:
+    .ascii "Are you sure you don't want to select any of these Pokemon?(Input y or n)\n\0"
+
+#hello message
+Welcome:
+    .ascii "\nWelcome to Pokemon School!\n\0"
+
+#ending screens
+NoEndurance:
+    .ascii "Oh no! You ran out of endurance!\n\0"
+
+VeryHungry:
+    .ascii "Oh no! Your stomach is empty!\n\0"
+
+LosePokemon:
+    .ascii "Seeing as how your Pokemon is extremely unhappy, the principal has decided to take them away and you have unfortunately been kicked out of the school.\n\0"
+
+#revived
+HospitalEnduranceandHunger:
+    .ascii "Luckily, a student found you before something awful happened. You'll have to stay in the nurse's office for a few days.\n\0"
+
+#misc.
+Percent:
+    .ascii "%\n\0"
+
+Period:
+    .ascii ".\n\0"
+
+#game over and end stats
+GameOver:
+    .ascii "====== GAME OVER ======\n\0"
+
+KnowledgeEnd:
+    .ascii "You ended the game with \0"
+
+KnowledgeEnd2:
+    .ascii "% knowledge.\n\0"
+
+EnduranceEnd:
+    .ascii "Your endurance was at \0"
+
+HappinessEnd:
+    .ascii "Your Pokemon's happiness was at \0"
+
+HappinessEnd2:
+    .ascii "% happiness.\n\0"
+
+HungerEnd:
+    .ascii "Your stomach was \0"
+
+HungerEnd2:
+    .ascii "% full.\n\0"
+
+#random events
+RandomEvent1:
+    .ascii "After your rest, you suddenly feel full of energy! You think that you could do one more activity.\n\0"
+
+RandomEvent2:
+    .ascii "Your Pokemon got so impatient with your studying that it forced you to go on a walk.\n\0"
+
+RandomEvent3:
+    .ascii "You suddenly feel extremely tired after playing with your Pokemon and decide to take an early rest.\n\0"
+
+RandomEvent4:
+    .ascii "After you ate too much food, you decide to go on a walk.\n\0"
+
+RandomEvent4a:
+    .ascii "While on your walk, you see an injured Pokemon! You pick it up and quickly rush to the nurse's office.\n\0"
+    .ascii "You lost quite a bit of endurance and became a little hungrier, but luckily, the Pokemon is going to be okay.\n\0"
+
+RandomEvent5:
+    .ascii "While on your walk, you run into a strange man on campus. Do you approach him?(Input y or n)\n\0"
+
+RandomEvent5a:
+    .ascii "Yeah, maybe it's better if you leave him alone...\n\0"
+
+RandomEvent5b:
+    .ascii "You approach the man and ask them if they need help.\n"
+    .ascii "As it turns out, they do! They apparently got lost looking for the PokeMart and came to the school to ask for directions.\n"
+    .ascii "After giving him directions, the man gives you a Pearl as thanks.\n\0"
+
+#can't study warning message
+TooStressed:
+    .ascii "You're too stressed to study! Go relax for a bit!\n\0"
+
+.text
+.global _start
+
+_start:
+
+Start:
+#title screen, rules, and Pokemon list
+    lea rdi, PokemonTitle
+    call WriteString
+
+    lea rdi, Title
+    call WriteString
+    lea rdi, Title2
+    call WriteString
+    lea rdi, Title3
+    call WriteString
+
+    lea rdi, TotalRules
+    call WriteString
+    lea rdi, Rule1
+    call WriteString
+
+    lea rdi, Rule2
+    call WriteString
+    lea rdi, Endurance
+    call WriteString
+    lea rdi, Knowledge
+    call WriteString
+    lea rdi, Stress
+    call WriteString
+    lea rdi, Happiness
+    call WriteString
+    lea rdi, Hunger
+    call WriteString
+
+    lea rdi, Rule3
+    call WriteString
+    lea rdi, Rest
+    call WriteString
+    lea rdi, Study
+    call WriteString
+    lea rdi, Playing
+    call WriteString
+    lea rdi, Eat
+    call WriteString
+    lea rdi, Walk
+    call WriteString
+
+    lea rdi, Goal
+    call WriteString
+
+    lea rdi, Selection
+    call WriteString
+    lea rdi, Selection2
+    call WriteString
+
+    lea rdi, Snivy
+    call WriteString
+    lea rdi, Fennekin
+    call WriteString
+    lea rdi, Popplio
+    call WriteString    
+    lea rdi, Sprigatito
+    call WriteString
+    lea rdi, Charmander
+    call WriteString
+    lea rdi, Froakie
+    call WriteString
+    lea rdi, Decline
+    call WriteString
+
+PokemonSelection:
+#select a Pokemon to start the game
+    lea rdi, Choose
+    call WriteString
+    call ReadInt
+   
+    cmp rdi, 1
+    je FinalChoice1
+   
+    cmp rdi, 2
+    je FinalChoice2
+   
+    cmp rdi, 3
+    je FinalChoice3
+   
+    cmp rdi, 4
+    je FinalChoice4
+   
+    cmp rdi, 5
+    je FinalChoice5
+   
+    cmp rdi, 6
+    je FinalChoice6
+
+    cmp rdi, 7
+    je FinalChoice7
+
+FinalChoice1:
+#makes sure you are happy with your choice
+    lea rdi, Snivy
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar    
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice2:
+#same as the other finalchoices
+    lea rdi, Fennekin
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice3:
+#same as the other finalchoices
+    lea rdi, Popplio
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice4:
+#same as the other finalchoices
+    lea rdi, Sprigatito
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice5:
+#same as the other finalchoices
+    lea rdi, Charmander
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice6:
+#same as the other finalchoices
+    lea rdi, Froakie
+    call WriteString
+    lea rdi, Sure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je GameStart
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+FinalChoice7:
+#confirms that you want none of the Pokemon
+    lea rdi, VerySure
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je NoAcceptance
+
+    cmp dil, 'n'
+    je PokemonSelection
+
+NoAcceptance:
+#end game if no Pokemon selected and asks if you want to restart
+    lea rdi, NoneSelected
+    call WriteString
+
+    lea rdi, Restart
+    call WriteString
+    call ReadChar
+    
+    cmp dil, 'y'
+    je Start
+
+    cmp dil, 'n'
+    je End 
+
+GameStart:
+#welcome screen
+    lea rdi, Welcome
+    call WriteString
+
+Stats:
+#rax stores days, rbx stores endurance, rcx stores knowledge, rdx stores stress, rsi stores Pokemon happiness, rbp stores hunger
+    add rax, 120
+    add rbx, 100
+    add rcx, 0
+    add rdx, 0
+    add rsi, 100
+    add rbp, 100
+
+SemesterSummary:
+#how many days are left
+    mov rdi, rax
+    call WriteInt
+    lea rdi, Days
+    call WriteString
+
+EnduranceSummary:
+#go to ChanceTime if endurance is at or below 0
+    cmp rbx, 0
+    jle ChanceTime
+
+#how much endurance you have
+    lea rdi, TotalEndurance
+    call WriteString
+    mov rdi, rbx
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+    cmp rbx, 100
+    jle KnowledgeSummary
+
+KnowledgeSummary:
+#how much knowledge you have
+    lea rdi, TotalKnowledge
+    call WriteString
+    mov rdi, rcx
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+#cap knowledge at 0% and 100%
+    cmp rcx, 0
+    jge StressSummary
+
+    cmp rcx, 100
+    jge StressSummary
+
+StressSummary:
+#how much stress you have
+    lea rdi, TotalStress
+    call WriteString
+    mov rdi, rdx
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+    cmp rdx, 0
+    jge HappinessSummary
+
+    cmp rdx, 100
+    jle HappinessSummary
+
+HappinessSummary:
+#if Pokemon happiness is at or below 0, end game
+    cmp rsi, 0
+    jle BadPokemonEnd
+
+#how much happiness your Pokemon has
+    lea rdi, TotalHappiness
+    call WriteString
+    mov rdi, rsi
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+    cmp rsi, 100
+    jle HungerSummary
+
+HungerSummary:
+#if hunger is at or below 0, determine if game ends or go to nurse's office
+    cmp rbp, 0
+    jle ChanceTime2
+
+#how full your stomach is
+    lea rdi, TotalHunger
+    call WriteString
+    mov rdi, rbp
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+    cmp rbp, 100
+    jle Saturday
+
+Saturday:
+#choose what to do on Saturday
+    lea rdi, ToDo
+    call WriteString
+    lea rdi, Choice1
+    call WriteString
+    lea rdi, Choice2
+    call WriteString
+    lea rdi, Choice3
+    call WriteString
+    lea rdi, Choice4
+    call WriteString
+    lea rdi, Choice5
+    call WriteString
+    call ReadInt
+
+    cmp rdi, 1
+    je Rested
+
+    cmp rdi, 2
+    je Studied
+
+    cmp rdi, 3
+    je Played
+
+    cmp rdi, 4
+    je Ate
+
+    cmp rdi, 5
+    je Walked
+
+    cmp rax, 0
+    je GameEnd
+
+    jmp Saturday
+
+Rested:
+#how much endurance you gained
+    lea rdi, EnduranceGain
+    call WriteString
+ 
+    mov rdi, 51
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r9, rdi
+    add rbx, r9
+
+    lea rdi, EnduranceGain2
+    call WriteString
+
+#how much happiness your Pokemon gained
+    lea rdi, HappinessGain
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r12, rdi
+    add rsi, r12
+
+    lea rdi, HappinessGain2
+    call WriteString
+
+    cmp rbx, 100
+    jle RefreshChance
+
+    cmp rsi, 100
+    jle RefreshChance
+
+RefreshChance:
+#determine if you can do another activity on Saturday
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je SevenDays
+
+    cmp rdi, 2
+    je Refreshed
+
+Refreshed:
+#triggers if RefreshChance rolls a 2
+    lea rdi, RandomEvent1
+    call WriteString
+
+    jmp Saturday
+
+Studied:
+#can't study at 100% stress
+    cmp rdx, 100
+    jge TooMuchStress
+
+#how much knowledge you gained
+    lea rdi, KnowledgeGain
+    call WriteString
+
+    mov rdi, 21
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r10, rdi
+    add rcx, r10
+
+    lea rdi, KnowledgeGain2
+    call WriteString
+
+#how much happiness your Pokemon lost
+    lea rdi, HappinessLoss
+    call WriteString
+    
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r12, rdi
+    sub rsi, r12
+    
+    lea rdi, HappinessLoss2
+    call WriteString 
+
+    cmp rsi, 0
+    jle BadPokemonEnd
+
+    cmp rsi, 100
+    jle StudyChance
+
+    cmp rcx, 100
+    jle StudyChance
+
+StudyChance:
+#determines if you will go on a walk
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je SevenDays
+
+    cmp rdi, 2
+    je StandUp
+
+StandUp:
+#jump to walked if StudyChance rolls a 2
+    lea rdi, RandomEvent2
+    call WriteString
+
+    jmp Walked
+
+TooMuchStress:
+#pick a different option if too stressed to study
+    lea rdi, TooStressed
+    call WriteString
+    jmp Saturday
+
+Played:
+#how much stress you lost
+    lea rdi, StressLoss
+    call WriteString
+
+    mov rdi, 31
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r11, rdi
+    sub rdx, r11
+
+    lea rdi, StressLoss2
+    call WriteString
+
+#how much happiness your Pokemon gained
+    lea rdi, HappinessGain
+    call WriteString
+
+    mov rdi, 51
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r12, rdi
+    add rsi, r12
+
+    lea rdi, HappinessGain2
+    call WriteString
+
+#how much endurance you lost
+    lea rdi, EnduranceLoss
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r9, rdi
+    sub rbx, r9
+
+    lea rdi, EnduranceLoss2
+    call WriteString
+
+#how much hungrier you got
+    lea rdi, HungerGain
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r13, rdi
+    sub rbp, r13
+
+    lea rdi, HungerGain2
+    call WriteString
+
+    cmp rbp, 0
+    jle ChanceTime2
+
+    cmp rbx, 0
+    jle ChanceTime
+
+    cmp rsi, 0
+    jge PlayChance
+
+    cmp rsi, 100
+    jge PlayChance
+
+    cmp rdx, 0
+    jge PlayChance
+
+    cmp rdx, 100
+    jge PlayChance
+
+PlayChance:
+#determines if you will take a rest
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je SevenDays
+
+    cmp rdi, 2
+    je NapTime
+
+NapTime:
+#triggers if PlayChance rolls a 2
+    lea rdi, RandomEvent3
+    call WriteString
+
+    jmp Rested
+
+Ate:
+#how much fuller your stomach is
+    lea rdi, HungerLoss
+    call WriteString
+
+    mov rdi, 51
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r13, rdi
+    add rbp, r13
+
+    lea rdi, HungerLoss2
+    call WriteString
+
+#how much happiness your Pokemon gained
+    lea rdi, HappinessGain
+    call WriteString
+
+    mov rdi, 11
+    call Random
+    add rdi, 10
+    call WriteInt
+    mov r12, rdi
+    add rsi, r12
+
+    lea rdi, HappinessGain2
+    call WriteString
+
+    cmp rsi, 100
+    jge HungerChance
+
+    cmp rbp, 100
+    jle HungerChance
+
+HungerChance:
+#roll either a 2 or a 3 to trigger random event
+    mov rdi, 3
+    call Random
+    add rdi, 1
+
+#continue with week if 2 or 3 isn't rolled
+    cmp rdi, 1
+    je SevenDays
+
+#jump to Surprise if 2 is rolled
+    cmp rdi, 2
+    je Surprise
+
+#jump to Surprise2 if 3 is rolled
+    cmp rdi, 3
+    je Surprise2
+
+Surprise:
+#trigger randomevent4
+    lea rdi, RandomEvent4
+    call WriteString
+
+    lea rdi, RandomEvent4a
+    call WriteString
+
+    lea rdi, HungerLoss
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 6
+    call WriteInt
+    mov r13, rdi
+    sub rbp, r13
+
+    lea rdi, HungerLoss2
+    call WriteString
+
+    lea rdi, EnduranceLoss
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 6
+    call WriteInt
+    mov r9, rdi
+    sub rbx, r9   
+
+    lea rdi, EnduranceLoss2
+    call WriteString
+
+    jmp SevenDays
+
+Surprise2:
+    lea rdi, RandomEvent4
+    call WriteString
+
+#trigger randomevent5
+    lea rdi, RandomEvent5
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'n'
+    je Surprise2a
+
+    cmp dil, 'y'
+    je Surprise2b
+    
+Surprise2a:
+#continue with week if you input n
+    lea rdi, RandomEvent5a
+    call WriteString
+
+    jmp SevenDays
+
+Surprise2b:
+#continue with event if you input y
+    lea rdi, RandomEvent5b
+    call WriteString
+
+    jmp SevenDays
+
+Walked:
+#how much stress you lost
+    lea rdi, StressLoss
+    call WriteString
+
+    mov rdi, 14
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r11, rdi
+    sub rdx, r11
+
+    lea rdi, StressLoss2
+    call WriteString
+
+#how much happiness your Pokemon gained
+    lea rdi, HappinessGain
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r12, rdi
+    add r12, rsi
+
+    lea rdi, HappinessGain2
+    call WriteString
+
+#how much endurance you lost
+    lea rdi, EnduranceLoss
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r9, rdi
+    sub rbx, r9
+
+    lea rdi, EnduranceLoss2
+    call WriteString
+
+#how much hungrier you got
+    lea rdi, HungerGain
+    call WriteString
+
+    mov rdi, 10
+    call Random
+    add rdi, 1
+    call WriteInt
+    mov r13, rdi
+    sub rbp, r13
+
+    lea rdi, HungerGain2
+    call WriteString
+
+#jump to ChanceTime if endurance or hunger reach 0%
+    cmp rbp, 0
+    jle ChanceTime
+
+    cmp rbx, 0
+    jle ChanceTime
+
+#jump to WalkChance
+    cmp rbx, 100
+    jle WalkChance
+
+    cmp rsi, 100
+    jge WalkChance
+
+WalkChance:
+#determines if you run into a random man or not
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je SevenDays
+
+    cmp rdi, 2
+    je Surprise3
+
+Surprise3:
+#triggers if WalkChance rolls a 2
+    lea rdi, RandomEvent5
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'n'
+    je Surprise3a
+
+    cmp dil, 'y'
+    je Surprise3b
+
+Surprise3a:
+#same thing as surprise2a
+    lea rdi, RandomEvent5a
+    call WriteString
+
+    jmp SevenDays
+
+Surprise3b:
+#same thing as surprise2b
+    lea rdi, RandomEvent5b
+    call WriteString
+
+    jmp SevenDays
+
+SevenDays:
+#the losses and gains during the week
+
+#r9 adds and subtracts from endurance
+    lea rdi, EnduranceLoss
+    call WriteString
+
+    mov rdi, 11
+    call Random
+    add rdi, 10
+    mov r9, rdi
+    call WriteInt
+
+    lea rdi, EnduranceLoss2
+    call WriteString
+    
+#r10 adds and subtracts from knowledge
+    lea rdi, KnowledgeLoss
+    call WriteString
+
+    mov rdi, 4
+    call Random
+    add rdi, 1
+    mov r10, rdi
+    call WriteInt
+
+    lea rdi, KnowledgeLoss2
+    call WriteString
+
+#r11 adds and subtracts from stress
+    lea rdi, StressGain
+    call WriteString
+
+    mov rdi, 21
+    call Random
+    add rdi, 10
+    mov r11, rdi
+    call WriteInt
+
+    lea rdi, StressGain2
+    call WriteString
+
+#r12 adds and subtracts from happiness
+    lea rdi, HappinessLoss
+    call WriteString
+
+    mov rdi, 9
+    call Random
+    add rdi, 1
+    mov r12, rdi
+    call WriteInt
+
+    lea rdi, HappinessLoss2
+    call WriteString
+
+#r13 adds and subtracts from hunger
+    lea rdi, HungerGain
+    call WriteString
+
+    mov rdi, 21
+    call Random
+    add rdi, 10
+    mov r13, rdi
+    call WriteInt
+
+    lea rdi, HungerGain2
+    call WriteString
+
+#subtract 7 days
+    sub rax, 7
+    mov rdi, rax
+    cmp rax, 0
+    jle GameEnd
+
+#r9 subtracts from endurance
+    sub rbx, r9
+    mov rdi, rbx
+
+    cmp rbx, 0
+    jle ChanceTime
+
+    cmp rbx, 100
+
+#r10 subtracts from knowledge
+    sub rcx, r10
+    mov rdi, rcx
+
+    cmp rcx, 100
+
+    cmp rcx, 0
+
+#r11 adds to stress
+    add rdx, r11
+    mov rdi, rdx
+
+    cmp rdx, 100
+    jge SemesterSummary
+
+    cmp rdx, 0
+
+#r12 subtracts from happiness
+    sub rsi, r12
+    mov rdi, rsi
+
+    cmp rsi, 0
+    jle BadPokemonEnd
+
+    cmp rsi, 100
+
+#r13 subtracts from from fullness
+    sub rbp, r13
+    mov rdi, rbp
+
+    cmp rbp, 0
+    jle ChanceTime2
+
+    cmp rbp, 100
+
+    jmp SemesterSummary
+
+ChanceTime:
+#determines whether you go to the nurses office or end the game
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je BadEnduranceEnd
+
+    cmp rdi, 2
+    je GoodEnduranceEnd
+
+ChanceTime2:
+#same thing as ChanceTime
+    mov rdi, 2
+    call Random
+    add rdi, 1
+
+    cmp rdi, 1
+    je BadHungerEnd
+
+    cmp rdi, 2
+    je GoodHungerEnd
+
+BadEnduranceEnd:
+#end if ChanceTime rolled a 1 and ask to restart
+    lea rdi, GameOver
+    call WriteString
+    lea rdi, NoEndurance
+    call WriteString
+
+    lea rdi, Restart
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je Start
+
+    cmp dil, 'n'
+    je End
+
+BadHungerEnd:
+#same thing as BadEnduranceEnd but with ChanceTime2
+    lea rdi, GameOver
+    call WriteString
+    lea rdi, VeryHungry
+    call WriteString
+
+    lea rdi, Restart
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je Start
+
+    cmp dil, 'n'
+    je End
+
+BadPokemonEnd:
+#end if Pokemon happiness reaches 0 and asks if you want to restart
+    lea rdi, GameOver
+    call WriteString
+    lea rdi, LosePokemon
+    call WriteString
+
+    lea rdi, Restart
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je Start
+
+    cmp dil, 'n'
+    je End
+
+GoodEnduranceEnd:
+#continue the game if ChanceTime rolls a 2
+    lea rdi, NoEndurance
+    call WriteString
+    lea rdi, HospitalEnduranceandHunger
+    call WriteString
+
+    jmp OfficeStayEndurance
+
+GoodHungerEnd:
+#Same thing as GoodEnduranceEnd but with ChanceTime2
+    lea rdi, VeryHungry
+    call WriteString
+    lea rdi, HospitalEnduranceandHunger
+    call WriteString
+
+    jmp OfficeStayHunger
+
+OfficeStayEndurance:
+#subtract 1-15 days from the semester
+    mov rdi, 14
+    call Random
+    add rdi, 2
+    mov r14, rdi
+    sub rax, r14
+    mov rdi, rax
+
+#reset endurance to 100
+    mov rbx, 100
+
+    jmp SemesterSummary
+
+OfficeStayHunger:
+#subtract 1 to 15 days from the semester
+    mov rdi, 14
+    call Random
+    add rdi, 2
+    mov r14, rdi
+    sub rax, r14
+    mov rdi, rax
+
+#reset stomach to 100
+    mov rbp, 100
+
+    jmp SemesterSummary
+
+GameEnd:
+#Game end stat screen and asks if you want to restart
+    lea rdi, GameOver
+    call WriteString
+
+    lea rdi, KnowledgeEnd
+    call WriteString
+    mov rdi, rcx
+    call WriteInt
+    lea rdi, KnowledgeEnd2
+    call WriteString
+
+    lea rdi, EnduranceEnd
+    call WriteString
+    mov rdi, rbx
+    call WriteInt
+    lea rdi, Percent
+    call WriteString
+
+    lea rdi, HappinessEnd
+    call WriteString
+    mov rdi, rsi
+    call WriteInt
+    lea rdi, HappinessEnd2
+    call WriteString
+
+    lea rdi, HungerEnd
+    call WriteString
+    mov rdi, rbp
+    call WriteInt
+    lea rdi, HungerEnd2
+    call WriteString
+
+    lea rdi, Restart
+    call WriteString
+    call ReadChar
+
+    cmp dil, 'y'
+    je Start
+
+    cmp dil, 'n'
+    je End
+
+End:
+    call Exit
